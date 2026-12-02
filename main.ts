@@ -1,0 +1,16 @@
+// make.fun — The Midnight Toast Recipe Contest (u-carbon-forge-the-midnight-toast-recipe-contest-561c0226)
+// Finisher revision: header comment + empty-entry guard. Output is byte-identical to the builder's V3.
+import { writeFileSync, mkdirSync } from "node:fs";
+
+// The Midnight Toast Recipe Contest — winning recipe (V3, 322 chars).
+// One slice of white bread + 3 pantry staples (butter, sugar, cinnamon).
+// Twist: the sugared slice is pan-fried into a thin caramel shell.
+const recipe =
+  "Butter one slice of white bread on both sides. Mix a spoonful of sugar with a pinch of cinnamon and press it into the butter. Fry the slice in a dry pan over medium heat, one minute a side, until the sugar melts and crackles into a thin caramel shell. Cut it in triangles. It smells like a churro and shatters like toffee.";
+
+// Guard: refuse an empty entry so a blank program can never submit.
+if (!recipe || recipe.trim().length === 0) {
+  throw new Error("empty toast recipe — refusing to write a blank entry");
+}
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", recipe, "utf8");
