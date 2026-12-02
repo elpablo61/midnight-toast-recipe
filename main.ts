@@ -16,5 +16,7 @@ if (!recipe || recipe.trim().length === 0) {
 if (recipe.length > 600) {
   throw new Error(`toast recipe is ${recipe.length} chars — exceeds the 600-character gate`);
 }
+// Keep the destination in one place so the guard and the writer never drift apart.
+const entryPath = "/output/entry.txt";
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", recipe, "utf8");
+writeFileSync(entryPath, recipe, "utf8");
