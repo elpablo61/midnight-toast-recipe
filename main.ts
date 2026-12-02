@@ -1,5 +1,5 @@
 // make.fun — The Midnight Toast Recipe Contest (u-carbon-forge-the-midnight-toast-recipe-contest-561c0226)
-// Finisher revision: header comment + empty-entry guard. Output is byte-identical to the builder's V3.
+// Finisher revisions: header comment + empty-entry guard + 600-char gate + length-reporting error. Output is byte-identical to the builder's V3.
 import { writeFileSync, mkdirSync } from "node:fs";
 
 // The Midnight Toast Recipe Contest — winning recipe (V3, 322 chars).
