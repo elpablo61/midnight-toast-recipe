@@ -12,5 +12,9 @@ const recipe =
 if (!recipe || recipe.trim().length === 0) {
   throw new Error("empty toast recipe — refusing to write a blank entry");
 }
+// Gate: the contest allows 1–600 characters.
+if (recipe.length > 600) {
+  throw new Error("toast recipe exceeds the 600-character gate");
+}
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", recipe, "utf8");
